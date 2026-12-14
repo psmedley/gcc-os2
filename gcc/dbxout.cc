@@ -1417,6 +1417,22 @@ dbxout_late_global_decl (tree decl)
 #endif
     {
       int saved_tree_used = TREE_USED (decl);
+
+      /* analyze_functions () calls this for unreachable variables just
+	 before removing them, and dbxout_symbol () may compute the
+	 assembler name of such a variable for the first time.  Mangling a
+	 C++ variable may then create a compatibility alias to it, which is
+	 left without its target once the variable is removed.  So compute
+	 the name here without creating the alias.  */
+      if (!DECL_ASSEMBLER_NAME_SET_P (decl))
+	{
+	  int saved_abi_compat_version = flag_abi_compat_version;
+
+	  flag_abi_compat_version = flag_abi_version;
+	  DECL_ASSEMBLER_NAME (decl);
+	  flag_abi_compat_version = saved_abi_compat_version;
+	}
+
       TREE_USED (decl) = 1;
       dbxout_symbol (decl, 0);
       TREE_USED (decl) = saved_tree_used;

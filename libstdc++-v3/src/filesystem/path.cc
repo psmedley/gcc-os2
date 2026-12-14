@@ -411,8 +411,12 @@ path::_M_split_cmpts()
 	_M_add_root_dir(0);
       ++pos;
     }
-#ifdef _GLIBCXX_FILESYSTEM_IS_WINDOWS
+#if defined(_GLIBCXX_FILESYSTEM_IS_WINDOWS) || defined(__OS2__)
+#ifndef __OS2__
   else if (len > 1 && pathname[1] == L':')
+#else
+  else if (len > 1 && pathname[1] == ':')
+#endif
     {
       // got disk designator
       if (len == 2)

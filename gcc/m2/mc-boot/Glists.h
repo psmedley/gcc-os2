@@ -39,7 +39,7 @@ extern "C" {
 #   include "GSYSTEM.h"
 #   include "GsymbolKey.h"
 
-#   if defined (_lists_C)
+#   if defined (_lists_C) || defined(__OS2__)
 #      define EXTERN
 #   else
 #      define EXTERN extern
